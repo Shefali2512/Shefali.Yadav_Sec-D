@@ -1,0 +1,204 @@
+Basic Rendering-
+
+function Greeting() {
+  return <h2>Hello, Welcome to React!</h2>;
+}
+
+export default Greeting;
+
+Conditional Rendering in React
+
+Conditional rendering-
+
+Method 1: Using if/else
+
+function LoginStatus({ isLoggedIn }) {
+  if (isLoggedIn) {
+    return <h2>User is Logged In</h2>;
+  } else {
+    return <h2>Please Log In</h2>;
+  }
+}
+
+Method 2: Using Ternary Operator
+function AgeCheck({ age }) {
+  return (
+    <h2>{age >= 18 ? "Eligible to Vote" : "Not Eligible"}</h2>
+  );
+}
+
+Method 3: Using Logical AND (&&)
+
+Shows message only if condition is true.
+
+function Notification({ messages }) {
+  return (
+    <>
+      {messages.length > 0 && (
+        <p>You have {messages.length} new messages</p>
+      )}
+    </>
+  );
+}
+
+Method 4: Using Switch Case
+function Status({ status }) {
+  switch (status) {
+    case "loading":
+      return <p>Loading...</p>;
+    case "success":
+      return <p>Data Loaded!</p>;
+    case "error":
+      return <p>Something went wrong.</p>;
+    default:
+      return <p>Unknown status</p>;
+  }
+}
+
+
+Event Handling-
+
+Example: Button Click Event
+function EventExample() {
+  function handleClick() {
+    alert("Button clicked!");
+  }
+
+  return (
+    <button onClick={handleClick}>Click Me</button>
+  );
+}
+
+export default 
+
+
+Passing Events to Components-
+
+Example
+// Parent Component
+function Parent() {
+  function handleMessage() {
+    alert("Hello from Child!");
+  }
+
+  return <Child onMessage={handleMessage} />;
+}
+
+// Child Component
+function Child({ onMessage }) {
+  return (
+    <button onClick={onMessage}>
+      Send Message to Parent
+    </button>
+  );
+}
+
+export default Parent;
+
+
+Simple Form-
+
+import { useState } from "react";
+
+function FormExample() {
+  const [name, setName] = useState("");
+
+  function handleSubmit(e) {
+    e.preventDefault();
+    alert("Submitted name: " + name);
+  }
+
+  return (
+    <form onSubmit={handleSubmit}>
+      <input 
+        type="text"
+        placeholder="Enter name"
+        value={name}
+        onChange={(e) => setName(e.target.value)}
+      />
+
+      <button type="submit">Submit</button>
+    </form>
+  );
+}
+
+export default FormExample;
+
+
+
+useState Hook
+
+
+import { useState } from "react";
+
+function Counter() {
+  const [count, setCount] = useState(0);
+
+  return (
+    <>
+      <p>Count: {count}</p>
+      <button onClick={() => setCount(count + 1)}>Increment</button>
+    </>
+  );
+}
+
+
+
+
+ useEffect Hook
+
+import { useEffect, useState } from "react";
+
+function Users() {
+  const [users, setUsers] = useState([]);
+
+  useEffect(() => {
+    fetch("https://jsonplaceholder.typicode.com/users")
+      .then(res => res.json())
+      .then(data => setUsers(data));
+  }, []); // runs once on mount
+
+  return <p>Total Users: {users.length}</p>;
+}
+
+
+
+useContext Hook-
+
+
+const UserContext = createContext();
+
+function App() {
+  return (
+    <UserContext.Provider value={"Shefali"}>
+      <Profile/>
+    </UserContext.Provider>
+  );
+}
+
+function Profile() {
+  const user = useContext(UserContext);
+  return <h2>User: {user}</h2>;
+}
+
+
+useReducer Hook- 
+
+function reducer(state, action) {
+  switch(action.type) {
+    case "increment": return state + 1;
+    case "decrement": return state - 1;
+    default: return state;
+  }
+}
+
+function Counter() {
+  const [count, dispatch] = useReducer(reducer, 0);
+
+  return (
+    <>
+      <p>{count}</p>
+      <button onClick={() => dispatch({type: "increment"})}>+</button>
+      <button onClick={() => dispatch({type: "decrement"})}>-</button>
+    </>
+  );
